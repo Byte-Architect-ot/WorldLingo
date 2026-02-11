@@ -1,0 +1,137 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --gradient-start: #3b82f6;
+  --gradient-end: #6366f1;
+}
+
+* {
+  font-family: 'Inter', sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply antialiased;
+  }
+}
+
+@layer components {
+  .btn-gradient {
+    @apply bg-gradient-to-r from-blue-500 to-indigo-500 text-white font-medium 
+           hover:from-blue-600 hover:to-indigo-600 
+           shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40
+           transition-all duration-300;
+  }
+
+  .card-modern {
+    @apply bg-white rounded-2xl border border-slate-200/60 
+           shadow-sm hover:shadow-xl hover:shadow-slate-200/50
+           transition-all duration-300;
+  }
+
+  .input-modern {
+    @apply w-full h-12 px-4 rounded-xl border border-slate-200 
+           bg-white focus:border-blue-500 focus:ring-4 focus:ring-blue-500/10
+           transition-all duration-200 outline-none;
+  }
+
+  .badge-blue {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
+           bg-blue-50 text-blue-600 border border-blue-100;
+  }
+
+  .badge-indigo {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium
+           bg-indigo-50 text-indigo-600 border border-indigo-100;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent;
+  }
+
+  .bg-grid {
+    background-image: 
+      linear-gradient(to right, rgba(59, 130, 246, 0.03) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(59, 130, 246, 0.03) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .bg-dots {
+    background-image: radial-gradient(circle, rgba(59, 130, 246, 0.1) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .animate-fadeIn {
+    animation: fadeIn 0.4s ease-out;
+  }
+
+  .animate-slideUp {
+    animation: slideUp 0.4s ease-out;
+  }
+
+  .animate-slideIn {
+    animation: slideIn 0.3s ease-out;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+
+  @keyframes slideUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes slideIn {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+
+  /* Custom Scrollbar */
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: #f1f5f9;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #cbd5e1;
+    border-radius: 4px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #94a3b8;
+  }
+}
+
+/* Stream Chat Customization */
+.str-chat {
+  --str-chat__primary-color: #3b82f6;
+  --str-chat__active-primary-color: #2563eb;
+  --str-chat__surface-color: #ffffff;
+  --str-chat__secondary-surface-color: #f8fafc;
+  --str-chat__primary-surface-color: #eff6ff;
+  --str-chat__primary-surface-color-low-emphasis: #f0f9ff;
+  --str-chat__border-radius-circle: 12px;
+  --str-chat__border-radius-md: 12px;
+  --str-chat__font-family: 'Inter', sans-serif;
+}
+
+.str-chat__message-simple {
+  @apply rounded-2xl;
+}
